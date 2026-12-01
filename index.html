@@ -4,576 +4,321 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CIS XI — Forest Journey</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Cinzel"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            forest: {
-              deep: '#022f2d',
-              base: '#093b26',
-              mid: '#0b462d',
-              light: '#054c46',
-            },
-            cream: {
-              bright: '#fff1e6',
-              gold: '#fff0a4',
-              warm: '#e5cf9d',
-              sand: '#d8be85',
-            },
-          },
-          boxShadow: {
-            creamGlow: '0 0 28px rgba(255, 240, 164, 0.35)',
-            circleCard: '0 12px 24px rgba(1, 20, 19, 0.65)',
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --bg-dark: #0f291e;
+      --bg-mid: #194230;
+      --wood-light: #d7a86e;
+      --wood-dark: #9c6b38;
+      --accent-gold: #ffd166;
+      --text-light: #f4f9f6;
+      --card-bg: rgba(12, 31, 23, 0.88);
     }
 
-    html,
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-dark) 100%);
+      color: var(--text-light);
       min-height: 100vh;
-      width: 100%;
-      background-color: #093b26;
-      background-image:
-        radial-gradient(circle at 50% 6%, rgba(5, 76, 70, 0.72) 0%, transparent 55%),
-        radial-gradient(circle at 12% 35%, rgba(255, 241, 230, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 88% 65%, rgba(255, 240, 164, 0.08) 0%, transparent 45%),
-        linear-gradient(180deg, #0b462d 0%, #093b26 52%, #022f2d 100%);
-      color: #fff1e6;
       overflow-x: hidden;
     }
 
-    .forest-texture {
-      background-image:
-        radial-gradient(rgba(255, 241, 230, 0.05) 1px, transparent 1px),
-        radial-gradient(rgba(255, 240, 164, 0.03) 1px, transparent 1px);
-      background-size: 32px 32px, 50px 50px;
-      background-position: 0 0, 16px 25px;
-    }
-
-    .type-caret {
-      display: inline-block;
-      width: 2.5px;
-      height: 1.08em;
-      background-color: #fff0a4;
-      vertical-align: -0.14em;
-      margin-left: 3px;
-      box-shadow: 0 0 8px rgba(255, 240, 164, 0.8);
-      animation: caretBlink 0.85s steps(2, start) infinite;
-    }
-
-    @keyframes caretBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    #celebrationStage {
+    /* شريط علوي خفيف يوضح النزول التلقائي */
+    .journey-banner {
       position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 60;
-      overflow: hidden;
-      transition: opacity 0.65s ease;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: rgba(10, 24, 18, 0.9);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      backdrop-filter: blur(6px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    #celebrationStage.is-fading {
-      opacity: 0;
+    .journey-banner span#countdown {
+      color: var(--accent-gold);
+      font-weight: 700;
     }
 
-    #burstCanvas {
+    .hero-trail {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 16px 60px;
+    }
+
+    /* مسار الطريق في المنتصف بـ SVG خفيف جداً */
+    .trail-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
-    }
-
-    .shockwave-ring {
-      position: absolute;
-      left: 50%;
-      top: 42%;
-      width: 48px;
-      height: 48px;
-      border-radius: 9999px;
-      border: 3px solid #fff0a4;
-      box-shadow:
-        0 0 28px rgba(255, 240, 164, 0.9),
-        inset 0 0 18px rgba(255, 241, 230, 0.45);
-      transform: translate(-50%, -50%) scale(0.15);
-      animation: shockwavePulse var(--ring-dur, 1.25s) cubic-bezier(0.14, 0.88, 0.25, 1) var(--ring-delay, 0s) forwards;
-    }
-
-    @keyframes shockwavePulse {
-      0% { transform: translate(-50%, -50%) scale(0.15); opacity: 1; }
-      60% { opacity: 0.85; }
-      100% { transform: translate(-50%, -50%) scale(22); opacity: 0; }
-    }
-
-    .light-ray-sweep {
-      position: absolute;
-      top: -25%;
-      bottom: -25%;
-      width: 34vw;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255, 241, 230, 0.05) 25%,
-        rgba(255, 240, 164, 0.3) 50%,
-        rgba(52, 211, 153, 0.14) 72%,
-        transparent 100%
-      );
-      filter: blur(10px);
-      transform: skewX(-22deg) translateX(-160vw);
-      animation: sweepRays 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
-    }
-
-    @keyframes sweepRays {
-      0% { transform: skewX(-22deg) translateX(-160vw); opacity: 0; }
-      25% { opacity: 1; }
-      100% { transform: skewX(-22deg) translateX(240vw); opacity: 0; }
-    }
-
-    /* Carved wooden plaque circle styling */
-    .wood-circle {
-      position: relative;
-      flex-shrink: 0;
-      background-color: #d7b887;
-      background-image:
-        repeating-linear-gradient(
-          -8deg,
-          rgba(122, 82, 42, 0.16) 0px,
-          rgba(122, 82, 42, 0.16) 2px,
-          transparent 2px,
-          transparent 7px,
-          rgba(255, 244, 222, 0.22) 7px,
-          rgba(255, 244, 222, 0.22) 9px,
-          transparent 9px,
-          transparent 15px
-        ),
-        radial-gradient(circle at 30% 24%, #ecd4ab 0%, #cfa972 62%, #b48950 100%);
-      border: 2.5px solid #8f6332;
-      box-shadow:
-        0 10px 22px rgba(1, 20, 19, 0.62),
-        inset 0 2px 3px rgba(255, 247, 230, 0.65),
-        inset 0 -3px 5px rgba(84, 52, 22, 0.45);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
-    }
-
-    .wood-circle::before {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border-radius: 9999px;
-      border: 1px dashed rgba(92, 56, 24, 0.38);
       pointer-events: none;
+      opacity: 0.55;
     }
 
-    .wood-circle:hover {
-      transform: translateY(-4px) scale(1.04);
-      border-color: #fff0a4;
-      box-shadow:
-        0 14px 28px rgba(1, 20, 19, 0.72),
-        0 0 20px rgba(255, 240, 164, 0.42),
-        inset 0 2px 3px rgba(255, 247, 230, 0.75);
-    }
-
-    .carved-label {
+    .tracks-grid {
       position: relative;
-      z-index: 1;
-      color: #2f1b0a;
-      text-shadow:
-        0 1px 0 rgba(255, 244, 220, 0.72),
-        0 -0.5px 0 rgba(35, 18, 5, 0.35);
+      z-index: 2;
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .tracks-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .track-badge {
+      background: radial-gradient(circle at 30% 30%, var(--wood-light), var(--wood-dark));
+      color: #241508;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 14px 10px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 235, 190, 0.5);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .welcome-card {
+      position: relative;
+      z-index: 3;
+      max-width: 540px;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .welcome-card h1 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      color: var(--accent-gold);
+    }
+
+    .welcome-card p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #e6f2ec;
+    }
+
+    /* قسم التاسك والزر الجذاب بالأسفل */
+    .task-section {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 16px 80px;
+    }
+
+    .task-box {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(16, 42, 31, 0.95);
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      border-radius: 24px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .task-box h2 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .task-box p {
+      font-size: 0.96rem;
+      color: #cde3d8;
+      margin-bottom: 26px;
+      line-height: 1.6;
+    }
+
+    /* حركة الزرار المغرية كأنه هدية/مفاجأة */
+    @keyframes giftDance {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.65), 0 10px 24px rgba(0, 0, 0, 0.35);
+      }
+      15% {
+        transform: translateY(-7px) rotate(-2deg) scale(1.03);
+      }
+      30% {
+        transform: translateY(-4px) rotate(2deg) scale(1.04);
+      }
+      45% {
+        transform: translateY(-8px) rotate(-1.5deg) scale(1.03);
+      }
+      60% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        box-shadow: 0 0 0 14px rgba(255, 209, 102, 0), 0 10px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    .cta-gift-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ffd166, #f4a261);
+      color: #1b1408;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 15px 30px;
+      border-radius: 16px;
+      border: 2px solid #fff3c4;
+      animation: giftDance 2.6s ease-in-out infinite;
+      transition: filter 0.2s ease;
+    }
+
+    .cta-gift-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .cta-gift-btn {
+        animation: none;
+      }
     }
   </style>
 </head>
-<body class="forest-texture antialiased selection:bg-cream-gold/30 selection:text-cream-bright">
-
-  <!-- Automatic Celebratory Burst Stage -->
-  <div id="celebrationStage" aria-hidden="true">
-    <canvas id="burstCanvas"></canvas>
-    <div class="light-ray-sweep"></div>
-    <div class="shockwave-ring" style="--ring-dur: 1.2s; --ring-delay: 0s;"></div>
-    <div class="shockwave-ring" style="--ring-dur: 1.45s; --ring-delay: 0.22s;"></div>
-    <div class="shockwave-ring" style="--ring-dur: 1.55s; --ring-delay: 0.48s;"></div>
+<body>
+  <div class="journey-banner" id="scrollBanner">
+    <span>Heading to your task in</span>
+    <span id="countdown">5s</span>
   </div>
 
-  <!-- Full-bleed Forest Scene Wrapper -->
-  <div class="relative min-h-screen w-full overflow-x-hidden py-5 sm:py-8 px-2.5 sm:px-6">
-
-    <!-- Visible Forest Trees & Leaves Layer -->
-    <svg
-      aria-hidden="true"
-      class="pointer-events-none fixed inset-0 w-full h-full opacity-80 z-0"
-      viewBox="0 0 1000 1200"
-      preserveAspectRatio="xMidYMid slice"
-      fill="none"
-    >
-      <path d="M-30 1200 L-30 620 L45 500 L12 500 L82 370 L48 370 L118 220 L188 370 L154 370 L224 500 L191 500 L266 620 L266 1200 Z" fill="#052b23" />
-      <path d="M-15 1200 L-15 780 L38 690 L14 690 L64 590 L38 590 L88 480 L138 590 L112 590 L162 690 L138 690 L191 780 L191 1200 Z" fill="#07362b" />
-
-      <path d="M734 1200 L734 620 L809 500 L776 500 L846 370 L812 370 L882 220 L952 370 L918 370 L988 500 L955 500 L1030 620 L1030 1200 Z" fill="#052b23" />
-      <path d="M809 1200 L809 780 L862 690 L838 690 L888 590 L862 590 L912 480 L962 590 L936 590 L986 690 L962 690 L1015 780 L1015 1200 Z" fill="#07362b" />
-
-      <ellipse cx="145" cy="120" rx="28" ry="10" transform="rotate(-24 145 120)" fill="#166b48" />
-      <ellipse cx="215" cy="175" rx="22" ry="8" transform="rotate(18 215 175)" fill="#1b7d54" />
-      <ellipse cx="855" cy="135" rx="28" ry="10" transform="rotate(24 855 135)" fill="#166b48" />
-      <ellipse cx="785" cy="195" rx="22" ry="8" transform="rotate(-18 785 195)" fill="#1b7d54" />
-      <ellipse cx="170" cy="960" rx="26" ry="9" transform="rotate(15 170 960)" fill="#166b48" />
-      <ellipse cx="830" cy="980" rx="26" ry="9" transform="rotate(-15 830 980)" fill="#166b48" />
+  <section class="hero-trail">
+    <svg class="trail-svg" viewBox="0 0 800 900" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        d="M 400 0 C 310 180, 490 360, 400 540 C 320 700, 460 820, 400 900"
+        fill="none"
+        stroke="#f7e7b4"
+        stroke-width="10"
+        stroke-dasharray="18 14"
+      />
     </svg>
 
-    <!-- Main Expedition Container -->
-    <main class="relative z-10 max-w-6xl mx-auto flex flex-col gap-6 sm:gap-9">
+    <div class="tracks-grid">
+      <div class="track-badge">CYBER SECURITY</div>
+      <div class="track-badge">FRONTEND</div>
+      <div class="track-badge">BACKEND</div>
+      <div class="track-badge">UI-UX</div>
+      <div class="track-badge">AI &amp; DATA SCIENCE</div>
+      <div class="track-badge">GAME DEVELOPMENT</div>
+      <div class="track-badge">CLOUD COMPUTING</div>
+      <div class="track-badge">FLUTTER</div>
+    </div>
 
-      <!-- TOP: Clean Season Banner Image -->
-      <header class="w-full flex justify-center">
-        <div class="w-full max-w-4xl rounded-3xl overflow-hidden border-2 border-cream-gold/80 bg-forest-deep shadow-creamGlow">
-          <img
-            src="https://res.cloudinary.com/dkwgxew0/image/upload/f_auto,q_auto/new-theam"
-            alt="CIS XI Season Theme"
-            class="w-full h-48 sm:h-72 md:h-80 object-cover object-center block"
-          />
-        </div>
-      </header>
+    <div class="welcome-card">
+      <h1>CIS XI — Forest Journey</h1>
+      <p>
+        Congratulations on reaching this stage! Team CIS welcomes you, and to
+        continue your journey with us, head down the trail and solve your task.
+      </p>
+    </div>
+  </section>
 
-      <!-- MIDDLE: Narrow Winding Forest Trail + Typewriter + 10 Carved Wood Circles -->
-      <section aria-label="Winding Forest Trail" class="relative flex flex-row items-center justify-between gap-1.5 sm:gap-4 my-1">
-
-        <!-- Winding Adventurer Trail SVG -->
-        <svg
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 w-full h-full"
-          viewBox="0 0 1000 840"
-          preserveAspectRatio="none"
-          fill="none"
-        >
-          <defs>
-            <linearGradient id="windingPathGradient" x1="50%" y1="0%" x2="50%" y2="100%">
-              <stop offset="0%" stop-color="#fff1e6" stop-opacity="0.9" />
-              <stop offset="50%" stop-color="#fff0a4" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#e5cf9d" stop-opacity="0.9" />
-            </linearGradient>
-          </defs>
-
-          <path
-            d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
-            stroke="#03211b"
-            stroke-width="76"
-            stroke-linecap="round"
-            opacity="0.72"
-          />
-          <path
-            d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
-            stroke="#e5cf9d"
-            stroke-width="46"
-            stroke-linecap="round"
-            opacity="0.28"
-          />
-          <path
-            d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
-            stroke="url(#windingPathGradient)"
-            stroke-width="52"
-            stroke-linecap="round"
-            opacity="0.18"
-          />
-          <path
-            d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
-            stroke="#fff0a4"
-            stroke-width="2.5"
-            stroke-dasharray="9 9"
-            stroke-linecap="round"
-            opacity="0.9"
-          />
-        </svg>
-
-        <!-- LEFT SIDE: 5 Carved Wood Circles -->
-        <div
-          aria-label="Left Technical Circles"
-          class="relative z-20 w-[5.5rem] sm:w-36 md:w-44 shrink-0 flex flex-col justify-between gap-4 sm:gap-7 py-3"
-        >
-          <div class="wood-circle self-start sm:ml-2 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Cyber<br />Security
-            </span>
-          </div>
-
-          <div class="wood-circle self-end sm:mr-1 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Frontend
-            </span>
-          </div>
-
-          <div class="wood-circle self-start w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Backend
-            </span>
-          </div>
-
-          <div class="wood-circle self-end sm:mr-2 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              UI-UX
-            </span>
-          </div>
-
-          <div class="wood-circle self-start sm:ml-3 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              AI &amp; Data<br />Science
-            </span>
-          </div>
-        </div>
-
-        <!-- CENTER NARROW WINDING TRAIL: Typewriter Writing Along the Trail -->
-        <div class="relative z-30 flex-1 min-w-[8.8rem] max-w-[13rem] sm:max-w-xs md:max-w-sm mx-0.5 sm:mx-4 py-8 sm:py-14 flex items-center justify-center">
-          <div class="w-full px-2.5 sm:px-5 py-4 sm:py-6 rounded-3xl bg-[#042422]/90 border border-cream-gold/55 shadow-[0_10px_30px_rgba(0,0,0,0.65)] text-center">
-            <p class="text-[12px] sm:text-base md:text-lg font-bold text-cream-bright leading-relaxed tracking-wide">
-              <span id="trailTypewriter">Congratulations on reaching this stage! Team CIS welcomes you, and to continue your journey with us, head down the trail and solve your task.</span><span class="type-caret" aria-hidden="true"></span>
-            </p>
-          </div>
-        </div>
-
-        <!-- RIGHT SIDE: 5 Carved Wood Circles -->
-        <div
-          aria-label="Right Technical Circles"
-          class="relative z-20 w-[5.5rem] sm:w-36 md:w-44 shrink-0 flex flex-col justify-between gap-4 sm:gap-7 py-3"
-        >
-          <div class="wood-circle self-end sm:mr-2 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Game<br />Development
-            </span>
-          </div>
-
-          <div class="wood-circle self-start sm:ml-1 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Cloud<br />Computing
-            </span>
-          </div>
-
-          <div class="wood-circle self-end w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Flutter
-            </span>
-          </div>
-
-          <div class="wood-circle self-start sm:ml-2 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Computer<br />Science
-            </span>
-          </div>
-
-          <div class="wood-circle self-end sm:mr-3 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Business<br />Analysis
-            </span>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- BOTTOM: Dynamic Task Button -->
-      <footer class="relative z-20 w-full flex flex-col items-center text-center pt-2 pb-8 px-3">
-        <a
-          id="solveTaskButton"
-          href="https://tally.so/r/Z9aA50"
-          class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-cream-gold hover:bg-cream-bright active:scale-[0.99] text-forest-deep font-display font-extrabold text-sm sm:text-base tracking-wide shadow-creamGlow transition-all"
-        >
-          <span>Click to Solve Your Task</span>
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </a>
-      </footer>
-
-    </main>
-  </div>
+  <section class="task-section" id="taskSection">
+    <div class="task-box">
+      <h2>Your Next Step Is Ready</h2>
+      <p>
+        Open your task below and submit your solution before the deadline.
+      </p>
+      <!-- غيّر الرابط في href إلى رابط التاسك الفعلي -->
+      <a
+        href="https://example.com/your-task-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-gift-btn"
+        id="taskGiftBtn"
+      >
+        Open Your Task Gift
+      </a>
+    </div>
+  </section>
 
   <script>
-    /**
-     * All 9 Tally Task Form Links mapped cleanly
-     */
-    const TRACK_LINKS = {
-      "frontend": "https://tally.so/r/Z9aA50",
-      "ui-ux": "https://tally.so/r/4arYXb",
-      "uiux": "https://tally.so/r/4arYXb",
-      "backend": "https://tally.so/r/jePrDR",
-      "ai & data science": "https://tally.so/r/rDPQyM",
-      "ai and data science": "https://tally.so/r/rDPQyM",
-      "ai": "https://tally.so/r/rDPQyM",
-      "game development": "https://tally.so/r/PRONjQ",
-      "game": "https://tally.so/r/PRONjQ",
-      "cybersecurity": "https://tally.so/r/Nqox5G",
-      "cyber": "https://tally.so/r/Nqox5G",
-      "flutter": "https://tally.so/r/OQGZ1K",
-      "cloud computing": "https://tally.so/r/VpJaEa",
-      "cloud": "https://tally.so/r/VpJaEa",
-      "computer science": "https://tally.so/r/Kp1AbA",
-      "cs": "https://tally.so/r/Kp1AbA"
-    };
+    (function () {
+      const DELAY_SECONDS = 5;
+      let remaining = DELAY_SECONDS;
+      const countdownEl = document.getElementById("countdown");
+      const bannerEl = document.getElementById("scrollBanner");
+      const targetEl = document.getElementById("taskSection");
 
-    function applyTrackUrlFromQuery() {
-      const btn = document.getElementById("solveTaskButton");
-      if (!btn) return;
+      function smoothScrollToTask() {
+        if (!targetEl) return;
+        const targetY = targetEl.getBoundingClientRect().top + window.scrollY;
+        const startY = window.scrollY;
+        const distance = targetY - startY;
+        const duration = 1300; // نزول ناعم يستغرق 1.3 ثانية
+        let startTime = null;
 
-      const params = new URLSearchParams(window.location.search);
-      const rawTrack = params.get("track");
+        function step(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // easeInOutCubic لنزول مريح وناعم
+          const ease =
+            progress < 0.5
+              ? 4 * progress * progress * progress
+              : 1 - Math.pow(-2 * progress + 2, 3) / 2;
 
-      if (rawTrack) {
-        const normalizedTrack = rawTrack.trim().toLowerCase();
-        if (TRACK_LINKS[normalizedTrack]) {
-          btn.href = TRACK_LINKS[normalizedTrack];
-          return;
-        }
-      }
-
-      btn.href = "https://tally.so/r/Z9aA50";
-    }
-
-    function startTrailTypewriter() {
-      const text =
-        "Congratulations on reaching this stage! Team CIS welcomes you, and to continue your journey with us, head down the trail and solve your task.";
-      const target = document.getElementById("trailTypewriter");
-      if (!target) return;
-
-      target.textContent = "";
-      let index = 0;
-
-      function typeNext() {
-        if (index <= text.length) {
-          target.textContent = text.slice(0, index);
-          index++;
-          setTimeout(typeNext, 26);
-        }
-      }
-
-      typeNext();
-    }
-
-    function triggerCelebratoryBurst() {
-      const stage = document.getElementById("celebrationStage");
-      const canvas = document.getElementById("burstCanvas");
-      if (!stage || !canvas) return;
-
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      resizeCanvas();
-      window.addEventListener("resize", resizeCanvas);
-
-      const palette = ["#fff1e6", "#fff0a4", "#e5cf9d", "#34d399", "#10b981", "#fef3c7"];
-      const particles = [];
-
-      function spawnBurst(originX, originY, count) {
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-          const speed = 2.4 + Math.random() * 6.8;
-          particles.push({
-            x: originX,
-            y: originY,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 1.2,
-            size: 2 + Math.random() * 3.5,
-            color: palette[Math.floor(Math.random() * palette.length)],
-            alpha: 1,
-            decay: 0.012 + Math.random() * 0.01,
-            gravity: 0.08,
-            isRibbon: Math.random() > 0.55,
-            rotation: Math.random() * Math.PI * 2,
-            spin: (Math.random() - 0.5) * 0.2,
-          });
-        }
-      }
-
-      const w = canvas.width;
-      const h = canvas.height;
-      spawnBurst(w * 0.5, h * 0.38, 85);
-      setTimeout(() => spawnBurst(w * 0.28, h * 0.28, 55), 240);
-      setTimeout(() => spawnBurst(w * 0.72, h * 0.3, 55), 420);
-
-      let frameId;
-      const startTime = performance.now();
-
-      function animate(now) {
-        const elapsed = now - startTime;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.vx *= 0.985;
-          p.vy = p.vy * 0.985 + p.gravity;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.alpha -= p.decay;
-          p.rotation += p.spin;
-
-          if (p.alpha <= 0) {
-            particles.splice(i, 1);
-            continue;
+          window.scrollTo(0, startY + distance * ease);
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else if (bannerEl) {
+            bannerEl.style.opacity = "0";
+            bannerEl.style.transition = "opacity 0.35s ease";
+            setTimeout(() => bannerEl.remove(), 350);
           }
-
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rotation);
-          ctx.fillStyle = p.color;
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = 8;
-
-          if (p.isRibbon) {
-            ctx.fillRect(-p.size * 1.4, -p.size * 0.45, p.size * 2.8, p.size * 0.9);
-          } else {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
         }
 
-        if (elapsed < 3400 && particles.length > 0) {
-          frameId = requestAnimationFrame(animate);
-        } else {
-          cancelAnimationFrame(frameId);
-          stage.classList.add("is-fading");
-          setTimeout(() => {
-            stage.style.display = "none";
-          }, 700);
-        }
+        requestAnimationFrame(step);
       }
 
-      frameId = requestAnimationFrame(animate);
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      applyTrackUrlFromQuery();
-      triggerCelebratoryBurst();
-      startTrailTypewriter();
-    });
+      const timer = setInterval(() => {
+        remaining -= 1;
+        if (countdownEl) {
+          countdownEl.textContent = Math.max(remaining, 0) + "s";
+        }
+        if (remaining <= 0) {
+          clearInterval(timer);
+          smoothScrollToTask();
+        }
+      }, 1000);
+    })();
   </script>
 </body>
 </html>
