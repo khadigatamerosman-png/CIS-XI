@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CIS XI — Forest Journey</title>
 
-  <!-- Fonts for atmospheric jungle expedition typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,7 +12,6 @@
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <script>
@@ -48,6 +46,10 @@
   </script>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     html,
     body {
       margin: 0;
@@ -157,6 +159,7 @@
     /* Carved wooden plaque circle styling */
     .wood-circle {
       position: relative;
+      flex-shrink: 0;
       background-color: #d7b887;
       background-image:
         repeating-linear-gradient(
@@ -197,7 +200,6 @@
         inset 0 2px 3px rgba(255, 247, 230, 0.75);
     }
 
-    /* Engraved / carved text look inside wood circle */
     .carved-label {
       position: relative;
       z-index: 1;
@@ -220,9 +222,9 @@
   </div>
 
   <!-- Full-bleed Forest Scene Wrapper -->
-  <div class="relative min-h-screen w-full overflow-hidden py-5 sm:py-8 px-2.5 sm:px-6">
+  <div class="relative min-h-screen w-full overflow-x-hidden py-5 sm:py-8 px-2.5 sm:px-6">
 
-    <!-- Visible Forest Trees & Leaves Layer (Optimized for Mobile & Desktop) -->
+    <!-- Visible Forest Trees & Leaves Layer -->
     <svg
       aria-hidden="true"
       class="pointer-events-none fixed inset-0 w-full h-full opacity-80 z-0"
@@ -230,15 +232,12 @@
       preserveAspectRatio="xMidYMid slice"
       fill="none"
     >
-      <!-- Left Pine & Forest Trees -->
       <path d="M-30 1200 L-30 620 L45 500 L12 500 L82 370 L48 370 L118 220 L188 370 L154 370 L224 500 L191 500 L266 620 L266 1200 Z" fill="#052b23" />
       <path d="M-15 1200 L-15 780 L38 690 L14 690 L64 590 L38 590 L88 480 L138 590 L112 590 L162 690 L138 690 L191 780 L191 1200 Z" fill="#07362b" />
 
-      <!-- Right Pine & Forest Trees -->
       <path d="M734 1200 L734 620 L809 500 L776 500 L846 370 L812 370 L882 220 L952 370 L918 370 L988 500 L955 500 L1030 620 L1030 1200 Z" fill="#052b23" />
       <path d="M809 1200 L809 780 L862 690 L838 690 L888 590 L862 590 L912 480 L962 590 L936 590 L986 690 L962 690 L1015 780 L1015 1200 Z" fill="#07362b" />
 
-      <!-- Top & Side Forest Foliage / Leaves -->
       <ellipse cx="145" cy="120" rx="28" ry="10" transform="rotate(-24 145 120)" fill="#166b48" />
       <ellipse cx="215" cy="175" rx="22" ry="8" transform="rotate(18 215 175)" fill="#1b7d54" />
       <ellipse cx="855" cy="135" rx="28" ry="10" transform="rotate(24 855 135)" fill="#166b48" />
@@ -248,7 +247,7 @@
     </svg>
 
     <!-- Main Expedition Container -->
-    <main class="relative z-10 max-w-6xl mx-auto min-h-[calc(100vh-3.5rem)] flex flex-col justify-between gap-6 sm:gap-9">
+    <main class="relative z-10 max-w-6xl mx-auto flex flex-col gap-6 sm:gap-9">
 
       <!-- TOP: Clean Season Banner Image -->
       <header class="w-full flex justify-center">
@@ -256,13 +255,13 @@
           <img
             src="https://res.cloudinary.com/dkwgxew0/image/upload/f_auto,q_auto/new-theam"
             alt="CIS XI Season Theme"
-            class="w-full h-52 sm:h-72 md:h-80 object-cover object-center block"
+            class="w-full h-48 sm:h-72 md:h-80 object-cover object-center block"
           />
         </div>
       </header>
 
       <!-- MIDDLE: Narrow Winding Forest Trail + Typewriter + 10 Carved Wood Circles -->
-      <section aria-label="Winding Forest Trail" class="relative flex-1 flex items-center justify-center my-1">
+      <section aria-label="Winding Forest Trail" class="relative flex flex-row items-center justify-between gap-1.5 sm:gap-4 my-1">
 
         <!-- Winding Adventurer Trail SVG -->
         <svg
@@ -302,4 +301,279 @@
             opacity="0.18"
           />
           <path
-            d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850
+            d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
+            stroke="#fff0a4"
+            stroke-width="2.5"
+            stroke-dasharray="9 9"
+            stroke-linecap="round"
+            opacity="0.9"
+          />
+        </svg>
+
+        <!-- LEFT SIDE: 5 Carved Wood Circles -->
+        <div
+          aria-label="Left Technical Circles"
+          class="relative z-20 w-[5.5rem] sm:w-36 md:w-44 shrink-0 flex flex-col justify-between gap-4 sm:gap-7 py-3"
+        >
+          <div class="wood-circle self-start sm:ml-2 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
+              Cyber<br />Security
+            </span>
+          </div>
+
+          <div class="wood-circle self-end sm:mr-1 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
+              Frontend
+            </span>
+          </div>
+
+          <div class="wood-circle self-start w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
+              Backend
+            </span>
+          </div>
+
+          <div class="wood-circle self-end sm:mr-2 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
+              UI-UX
+            </span>
+          </div>
+
+          <div class="wood-circle self-start sm:ml-3 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
+              AI &amp; Data<br />Science
+            </span>
+          </div>
+        </div>
+
+        <!-- CENTER NARROW WINDING TRAIL: Typewriter Writing Along the Trail -->
+        <div class="relative z-30 flex-1 min-w-[8.8rem] max-w-[13rem] sm:max-w-xs md:max-w-sm mx-0.5 sm:mx-4 py-8 sm:py-14 flex items-center justify-center">
+          <div class="w-full px-2.5 sm:px-5 py-4 sm:py-6 rounded-3xl bg-[#042422]/90 border border-cream-gold/55 shadow-[0_10px_30px_rgba(0,0,0,0.65)] text-center">
+            <p class="text-[12px] sm:text-base md:text-lg font-bold text-cream-bright leading-relaxed tracking-wide">
+              <span id="trailTypewriter">Congratulations on reaching this stage! Team CIS welcomes you, and to continue your journey with us, head down the trail and solve your task.</span><span class="type-caret" aria-hidden="true"></span>
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: 5 Carved Wood Circles -->
+        <div
+          aria-label="Right Technical Circles"
+          class="relative z-20 w-[5.5rem] sm:w-36 md:w-44 shrink-0 flex flex-col justify-between gap-4 sm:gap-7 py-3"
+        >
+          <div class="wood-circle self-end sm:mr-2 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
+              Game<br />Development
+            </span>
+          </div>
+
+          <div class="wood-circle self-start sm:ml-1 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
+              Cloud<br />Computing
+            </span>
+          </div>
+
+          <div class="wood-circle self-end w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
+              Flutter
+            </span>
+          </div>
+
+          <div class="wood-circle self-start sm:ml-2 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
+              Computer<br />Science
+            </span>
+          </div>
+
+          <div class="wood-circle self-end sm:mr-3 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
+              Business<br />Analysis
+            </span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- BOTTOM: Dynamic Task Button -->
+      <footer class="relative z-20 w-full flex flex-col items-center text-center pt-2 pb-8 px-3">
+        <a
+          id="solveTaskButton"
+          href="https://tally.so/r/Z9aA50"
+          class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-cream-gold hover:bg-cream-bright active:scale-[0.99] text-forest-deep font-display font-extrabold text-sm sm:text-base tracking-wide shadow-creamGlow transition-all"
+        >
+          <span>Click to Solve Your Task</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    /**
+     * All 9 Tally Task Form Links mapped cleanly
+     */
+    const TRACK_LINKS = {
+      "frontend": "https://tally.so/r/Z9aA50",
+      "ui-ux": "https://tally.so/r/4arYXb",
+      "uiux": "https://tally.so/r/4arYXb",
+      "backend": "https://tally.so/r/jePrDR",
+      "ai & data science": "https://tally.so/r/rDPQyM",
+      "ai and data science": "https://tally.so/r/rDPQyM",
+      "ai": "https://tally.so/r/rDPQyM",
+      "game development": "https://tally.so/r/PRONjQ",
+      "game": "https://tally.so/r/PRONjQ",
+      "cybersecurity": "https://tally.so/r/Nqox5G",
+      "cyber": "https://tally.so/r/Nqox5G",
+      "flutter": "https://tally.so/r/OQGZ1K",
+      "cloud computing": "https://tally.so/r/VpJaEa",
+      "cloud": "https://tally.so/r/VpJaEa",
+      "computer science": "https://tally.so/r/Kp1AbA",
+      "cs": "https://tally.so/r/Kp1AbA"
+    };
+
+    function applyTrackUrlFromQuery() {
+      const btn = document.getElementById("solveTaskButton");
+      if (!btn) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const rawTrack = params.get("track");
+
+      if (rawTrack) {
+        const normalizedTrack = rawTrack.trim().toLowerCase();
+        if (TRACK_LINKS[normalizedTrack]) {
+          btn.href = TRACK_LINKS[normalizedTrack];
+          return;
+        }
+      }
+
+      btn.href = "https://tally.so/r/Z9aA50";
+    }
+
+    function startTrailTypewriter() {
+      const text =
+        "Congratulations on reaching this stage! Team CIS welcomes you, and to continue your journey with us, head down the trail and solve your task.";
+      const target = document.getElementById("trailTypewriter");
+      if (!target) return;
+
+      target.textContent = "";
+      let index = 0;
+
+      function typeNext() {
+        if (index <= text.length) {
+          target.textContent = text.slice(0, index);
+          index++;
+          setTimeout(typeNext, 26);
+        }
+      }
+
+      typeNext();
+    }
+
+    function triggerCelebratoryBurst() {
+      const stage = document.getElementById("celebrationStage");
+      const canvas = document.getElementById("burstCanvas");
+      if (!stage || !canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const palette = ["#fff1e6", "#fff0a4", "#e5cf9d", "#34d399", "#10b981", "#fef3c7"];
+      const particles = [];
+
+      function spawnBurst(originX, originY, count) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = 2.4 + Math.random() * 6.8;
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            size: 2 + Math.random() * 3.5,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.01,
+            gravity: 0.08,
+            isRibbon: Math.random() > 0.55,
+            rotation: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.2,
+          });
+        }
+      }
+
+      const w = canvas.width;
+      const h = canvas.height;
+      spawnBurst(w * 0.5, h * 0.38, 85);
+      setTimeout(() => spawnBurst(w * 0.28, h * 0.28, 55), 240);
+      setTimeout(() => spawnBurst(w * 0.72, h * 0.3, 55), 420);
+
+      let frameId;
+      const startTime = performance.now();
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= 0.985;
+          p.vy = p.vy * 0.985 + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+          p.rotation += p.spin;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 8;
+
+          if (p.isRibbon) {
+            ctx.fillRect(-p.size * 1.4, -p.size * 0.45, p.size * 2.8, p.size * 0.9);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        if (elapsed < 3400 && particles.length > 0) {
+          frameId = requestAnimationFrame(animate);
+        } else {
+          cancelAnimationFrame(frameId);
+          stage.classList.add("is-fading");
+          setTimeout(() => {
+            stage.style.display = "none";
+          }, 700);
+        }
+      }
+
+      frameId = requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyTrackUrlFromQuery();
+      triggerCelebratoryBurst();
+      startTrailTypewriter();
+    });
+  </script>
+</body>
+</html>
