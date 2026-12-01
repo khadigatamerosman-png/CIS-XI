@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -26,24 +26,21 @@
           },
           colors: {
             forest: {
-              deep: '#072d1d',
+              deep: '#022f2d',
               base: '#093b26',
               mid: '#0b462d',
-              light: '#105739',
+              light: '#054c46',
             },
-            gold: {
-              bright: '#e5cf9d',
-              warm: '#d8be85',
-              muted: '#b4985c',
-            },
-            trail: {
-              earth: '#231f13',
-              edge: '#342c1a',
+            cream: {
+              bright: '#fff1e6',
+              gold: '#fff0a4',
+              warm: '#e5cf9d',
+              sand: '#d8be85',
             },
           },
           boxShadow: {
-            goldGlow: '0 0 28px rgba(216, 190, 133, 0.34)',
-            circleCard: '0 12px 26px rgba(3, 18, 11, 0.58)',
+            creamGlow: '0 0 28px rgba(255, 240, 164, 0.35)',
+            circleCard: '0 10px 24px rgba(1, 20, 19, 0.55)',
           },
         },
       },
@@ -59,30 +56,30 @@
       width: 100%;
       background-color: #093b26;
       background-image:
-        radial-gradient(circle at 50% 6%, rgba(11, 70, 45, 0.9) 0%, transparent 55%),
-        radial-gradient(circle at 15% 35%, rgba(216, 190, 133, 0.06) 0%, transparent 40%),
-        radial-gradient(circle at 85% 65%, rgba(229, 207, 157, 0.055) 0%, transparent 42%),
-        linear-gradient(180deg, #0b462d 0%, #093b26 52%, #072f1e 100%);
-      color: #e5cf9d;
+        radial-gradient(circle at 50% 6%, rgba(5, 76, 70, 0.72) 0%, transparent 55%),
+        radial-gradient(circle at 12% 35%, rgba(255, 241, 230, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 65%, rgba(255, 240, 164, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #0b462d 0%, #093b26 52%, #022f2d 100%);
+      color: #fff1e6;
       overflow-x: hidden;
     }
 
     .forest-texture {
       background-image:
-        radial-gradient(rgba(229, 207, 157, 0.045) 1px, transparent 1px),
-        radial-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-      background-size: 34px 34px, 52px 52px;
-      background-position: 0 0, 17px 26px;
+        radial-gradient(rgba(255, 241, 230, 0.05) 1px, transparent 1px),
+        radial-gradient(rgba(255, 240, 164, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px, 50px 50px;
+      background-position: 0 0, 16px 25px;
     }
 
     .type-caret {
       display: inline-block;
       width: 2.5px;
       height: 1.08em;
-      background-color: #d8be85;
+      background-color: #fff0a4;
       vertical-align: -0.14em;
       margin-left: 3px;
-      box-shadow: 0 0 8px rgba(216, 190, 133, 0.75);
+      box-shadow: 0 0 8px rgba(255, 240, 164, 0.8);
       animation: caretBlink 0.85s steps(2, start) infinite;
     }
 
@@ -91,6 +88,7 @@
       50%, 100% { opacity: 0; }
     }
 
+    /* Full-screen celebratory burst overlay on initial page load */
     #celebrationStage {
       position: fixed;
       inset: 0;
@@ -119,10 +117,10 @@
       width: 48px;
       height: 48px;
       border-radius: 9999px;
-      border: 3px solid #e5cf9d;
+      border: 3px solid #fff0a4;
       box-shadow:
-        0 0 28px rgba(229, 207, 157, 0.9),
-        inset 0 0 18px rgba(52, 211, 153, 0.45);
+        0 0 28px rgba(255, 240, 164, 0.9),
+        inset 0 0 18px rgba(255, 241, 230, 0.45);
       transform: translate(-50%, -50%) scale(0.15);
       animation: shockwavePulse var(--ring-dur, 1.25s) cubic-bezier(0.14, 0.88, 0.25, 1) var(--ring-delay, 0s) forwards;
     }
@@ -141,8 +139,8 @@
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(229, 207, 157, 0.04) 25%,
-        rgba(229, 207, 157, 0.28) 50%,
+        rgba(255, 241, 230, 0.05) 25%,
+        rgba(255, 240, 164, 0.3) 50%,
         rgba(52, 211, 153, 0.14) 72%,
         transparent 100%
       );
@@ -157,20 +155,22 @@
       100% { transform: skewX(-22deg) translateX(240vw); opacity: 0; }
     }
 
+    /* Beige / Cream technical circle styling (no dark brown) */
     .tech-circle {
-      background: radial-gradient(circle at 30% 25%, #2f2918 0%, #231f13 70%, #19160d 100%);
-      border: 2px solid rgba(216, 190, 133, 0.82);
+      background: radial-gradient(circle at 30% 25%, #fff7ea 0%, #f3e3c3 68%, #e5cf9d 100%);
+      border: 2.5px solid #fff0a4;
+      color: #022f2d;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
     .tech-circle:hover {
       transform: translateY(-4px) scale(1.04);
-      border-color: #e5cf9d;
-      box-shadow: 0 14px 28px rgba(3, 18, 11, 0.72), 0 0 20px rgba(216, 190, 133, 0.32);
+      border-color: #ffffff;
+      box-shadow: 0 14px 28px rgba(1, 20, 19, 0.65), 0 0 22px rgba(255, 240, 164, 0.45);
     }
   </style>
 </head>
-<body class="forest-texture antialiased selection:bg-gold-warm/25 selection:text-gold-bright">
+<body class="forest-texture antialiased selection:bg-cream-gold/30 selection:text-cream-bright">
 
   <!-- Automatic Celebratory Burst Stage -->
   <div id="celebrationStage" aria-hidden="true">
@@ -182,39 +182,48 @@
   </div>
 
   <!-- Full-bleed Forest Scene Wrapper -->
-  <div class="relative min-h-screen w-full overflow-hidden py-5 sm:py-8 px-3 sm:px-6">
+  <div class="relative min-h-screen w-full overflow-hidden py-5 sm:py-8 px-2.5 sm:px-6">
 
-    <!-- Subtle Decorative Forest Canopy Silhouettes -->
+    <!-- Visible Forest Trees & Leaves Layer (Optimized for Mobile & Desktop) -->
     <svg
       aria-hidden="true"
-      class="pointer-events-none fixed inset-0 w-full h-full opacity-35 z-0"
-      viewBox="0 0 1440 900"
+      class="pointer-events-none fixed inset-0 w-full h-full opacity-80 z-0"
+      viewBox="0 0 1000 1200"
       preserveAspectRatio="xMidYMid slice"
       fill="none"
     >
-      <path d="M-25 900 L-25 450 L42 365 L12 365 L74 270 L45 270 L105 165 L165 270 L136 270 L198 365 L168 365 L235 450 L235 900 Z" fill="#062719" />
-      <path d="M1205 900 L1205 445 L1272 355 L1242 355 L1305 250 L1368 355 L1338 355 L1405 445 L1465 525 L1465 900 Z" fill="#062719" />
-      <ellipse cx="310" cy="145" rx="14" ry="6" transform="rotate(-22 310 145)" fill="#135c3d" fill-opacity="0.55" />
-      <ellipse cx="1125" cy="190" rx="15" ry="6" transform="rotate(25 1125 190)" fill="#135c3d" fill-opacity="0.5" />
-      <ellipse cx="285" cy="735" rx="14" ry="5.5" transform="rotate(18 285 735)" fill="#135c3d" fill-opacity="0.45" />
-      <ellipse cx="1145" cy="770" rx="13" ry="5.5" transform="rotate(-30 1145 770)" fill="#135c3d" fill-opacity="0.5" />
+      <!-- Left Pine & Forest Trees -->
+      <path d="M-30 1200 L-30 620 L45 500 L12 500 L82 370 L48 370 L118 220 L188 370 L154 370 L224 500 L191 500 L266 620 L266 1200 Z" fill="#052b23" />
+      <path d="M-15 1200 L-15 780 L38 690 L14 690 L64 590 L38 590 L88 480 L138 590 L112 590 L162 690 L138 690 L191 780 L191 1200 Z" fill="#07362b" />
+
+      <!-- Right Pine & Forest Trees -->
+      <path d="M734 1200 L734 620 L809 500 L776 500 L846 370 L812 370 L882 220 L952 370 L918 370 L988 500 L955 500 L1030 620 L1030 1200 Z" fill="#052b23" />
+      <path d="M809 1200 L809 780 L862 690 L838 690 L888 590 L862 590 L912 480 L962 590 L936 590 L986 690 L962 690 L1015 780 L1015 1200 Z" fill="#07362b" />
+
+      <!-- Top & Side Forest Foliage / Leaves -->
+      <ellipse cx="145" cy="120" rx="28" ry="10" transform="rotate(-24 145 120)" fill="#166b48" />
+      <ellipse cx="215" cy="175" rx="22" ry="8" transform="rotate(18 215 175)" fill="#1b7d54" />
+      <ellipse cx="855" cy="135" rx="28" ry="10" transform="rotate(24 855 135)" fill="#166b48" />
+      <ellipse cx="785" cy="195" rx="22" ry="8" transform="rotate(-18 785 195)" fill="#1b7d54" />
+      <ellipse cx="170" cy="960" rx="26" ry="9" transform="rotate(15 170 960)" fill="#166b48" />
+      <ellipse cx="830" cy="980" rx="26" ry="9" transform="rotate(-15 830 980)" fill="#166b48" />
     </svg>
 
     <!-- Main Expedition Container -->
-    <main class="relative z-10 max-w-6xl mx-auto min-h-[calc(100vh-3.5rem)] flex flex-col justify-between gap-7 sm:gap-9">
+    <main class="relative z-10 max-w-6xl mx-auto min-h-[calc(100vh-3.5rem)] flex flex-col justify-between gap-6 sm:gap-9">
 
       <!-- TOP: Clean Season Banner Image -->
       <header class="w-full flex justify-center">
-        <div class="w-full max-w-4xl rounded-3xl overflow-hidden border-2 border-gold-warm/60 bg-trail-earth shadow-goldGlow">
+        <div class="w-full max-w-4xl rounded-3xl overflow-hidden border-2 border-cream-gold/80 bg-forest-deep shadow-creamGlow">
           <img
             src="https://res.cloudinary.com/dkwgxew0/image/upload/f_auto,q_auto/new-theam"
             alt="CIS XI Season Theme"
-            class="w-full h-56 sm:h-72 md:h-80 object-cover object-center block"
+            class="w-full h-52 sm:h-72 md:h-80 object-cover object-center block"
           />
         </div>
       </header>
 
-      <!-- MIDDLE: Narrow Winding Forest Trail + Typewriter + 10 Circles -->
+      <!-- MIDDLE: Narrow Winding Forest Trail + Typewriter + 10 Beige Circles -->
       <section aria-label="Winding Forest Trail" class="relative flex-1 flex items-center justify-center my-1">
 
         <!-- Winding Adventurer Trail SVG -->
@@ -227,83 +236,86 @@
         >
           <defs>
             <linearGradient id="windingPathGradient" x1="50%" y1="0%" x2="50%" y2="100%">
-              <stop offset="0%" stop-color="#e5cf9d" stop-opacity="0.82" />
-              <stop offset="50%" stop-color="#d8be85" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#e5cf9d" stop-opacity="0.85" />
+              <stop offset="0%" stop-color="#fff1e6" stop-opacity="0.9" />
+              <stop offset="50%" stop-color="#fff0a4" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#e5cf9d" stop-opacity="0.9" />
             </linearGradient>
           </defs>
 
+          <!-- Soft forest verge -->
           <path
             d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
-            stroke="#062518"
+            stroke="#03211b"
             stroke-width="76"
             stroke-linecap="round"
-            opacity="0.65"
+            opacity="0.72"
           />
+          <!-- Cream/sand adventurer trail -->
           <path
             d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
-            stroke="#231f13"
-            stroke-width="52"
+            stroke="#e5cf9d"
+            stroke-width="46"
             stroke-linecap="round"
-            opacity="0.92"
+            opacity="0.28"
           />
           <path
             d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
             stroke="url(#windingPathGradient)"
-            stroke-width="56"
+            stroke-width="52"
             stroke-linecap="round"
             opacity="0.18"
           />
+          <!-- Center dashed trail line -->
           <path
             d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
-            stroke="#d8be85"
+            stroke="#fff0a4"
             stroke-width="2.5"
             stroke-dasharray="9 9"
             stroke-linecap="round"
-            opacity="0.85"
+            opacity="0.9"
           />
         </svg>
 
         <!-- LEFT SIDE: 5 Technical Circles -->
         <div
           aria-label="Left Technical Circles"
-          class="relative z-20 w-[5.25rem] sm:w-36 md:w-44 shrink-0 flex flex-col justify-between gap-4 sm:gap-7 py-3"
+          class="relative z-20 w-[5.3rem] sm:w-36 md:w-44 shrink-0 flex flex-col justify-between gap-4 sm:gap-7 py-3"
         >
-          <div class="tech-circle shadow-circleCard self-start sm:ml-2 w-[4.75rem] h-[4.75rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[10px] sm:text-xs md:text-sm font-bold text-gold-bright leading-tight">
+          <div class="tech-circle shadow-circleCard self-start sm:ml-2 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
               CyberSecurity
             </span>
           </div>
 
-          <div class="tech-circle shadow-circleCard self-end sm:mr-1 w-[4.75rem] h-[4.75rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[10px] sm:text-xs md:text-sm font-bold text-gold-bright leading-tight">
+          <div class="tech-circle shadow-circleCard self-end sm:mr-1 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
               Frontend
             </span>
           </div>
 
-          <div class="tech-circle shadow-circleCard self-start w-[4.75rem] h-[4.75rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[10px] sm:text-xs md:text-sm font-bold text-gold-bright leading-tight">
+          <div class="tech-circle shadow-circleCard self-start w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
               Backend
             </span>
           </div>
 
-          <div class="tech-circle shadow-circleCard self-end sm:mr-2 w-[4.75rem] h-[4.75rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[10px] sm:text-xs md:text-sm font-bold text-gold-bright leading-tight">
+          <div class="tech-circle shadow-circleCard self-end sm:mr-2 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
               UI-UX
             </span>
           </div>
 
-          <div class="tech-circle shadow-circleCard self-start sm:ml-3 w-[4.75rem] h-[4.75rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[10px] sm:text-xs md:text-sm font-bold text-gold-bright leading-tight">
+          <div class="tech-circle shadow-circleCard self-start sm:ml-3 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
               AI &amp; Data<br />Science
             </span>
           </div>
         </div>
 
         <!-- CENTER NARROW WINDING TRAIL: Typewriter Writing Along the Trail -->
-        <div class="relative z-30 flex-1 min-w-[9.5rem] max-w-[13rem] sm:max-w-xs md:max-w-sm mx-1 sm:mx-4 py-8 sm:py-14 flex items-center justify-center">
-          <div class="w-full px-3 sm:px-5 py-4 sm:py-6 rounded-3xl bg-[#16140c]/85 backdrop-blur-xs border border-gold-warm/35 shadow-[0_10px_30px_rgba(0,0,0,0.65)] text-center">
-            <p class="text-[13px] sm:text-base md:text-lg font-bold text-[#f7eed5] leading-relaxed tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+        <div class="relative z-30 flex-1 min-w-[9.2rem] max-w-[13rem] sm:max-w-xs md:max-w-sm mx-1 sm:mx-4 py-8 sm:py-14 flex items-center justify-center">
+          <div class="w-full px-3 sm:px-5 py-4 sm:py-6 rounded-3xl bg-[#042422]/90 border border-cream-gold/55 shadow-[0_10px_30px_rgba(0,0,0,0.65)] text-center">
+            <p class="text-[12.5px] sm:text-base md:text-lg font-bold text-cream-bright leading-relaxed tracking-wide">
               <span id="trailTypewriter">Congratulations on reaching this stage! Team CIS welcomes you, and to continue your journey with us, head down the trail and solve your task.</span><span class="type-caret" aria-hidden="true"></span>
             </p>
           </div>
@@ -312,34 +324,34 @@
         <!-- RIGHT SIDE: 5 Technical Circles -->
         <div
           aria-label="Right Technical Circles"
-          class="relative z-20 w-[5.25rem] sm:w-36 md:w-44 shrink-0 flex flex-col justify-between gap-4 sm:gap-7 py-3"
+          class="relative z-20 w-[5.3rem] sm:w-36 md:w-44 shrink-0 flex flex-col justify-between gap-4 sm:gap-7 py-3"
         >
-          <div class="tech-circle shadow-circleCard self-end sm:mr-2 w-[4.75rem] h-[4.75rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[10px] sm:text-xs md:text-sm font-bold text-gold-bright leading-tight">
+          <div class="tech-circle shadow-circleCard self-end sm:mr-2 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
               Game<br />Development
             </span>
           </div>
 
-          <div class="tech-circle shadow-circleCard self-start sm:ml-1 w-[4.75rem] h-[4.75rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[10px] sm:text-xs md:text-sm font-bold text-gold-bright leading-tight">
+          <div class="tech-circle shadow-circleCard self-start sm:ml-1 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
               Cloud<br />Computing
             </span>
           </div>
 
-          <div class="tech-circle shadow-circleCard self-end w-[4.75rem] h-[4.75rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[10px] sm:text-xs md:text-sm font-bold text-gold-bright leading-tight">
+          <div class="tech-circle shadow-circleCard self-end w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
               Flutter
             </span>
           </div>
 
-          <div class="tech-circle shadow-circleCard self-start sm:ml-2 w-[4.75rem] h-[4.75rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[10px] sm:text-xs md:text-sm font-bold text-gold-bright leading-tight">
+          <div class="tech-circle shadow-circleCard self-start sm:ml-2 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
               Computer<br />Science
             </span>
           </div>
 
-          <div class="tech-circle shadow-circleCard self-end sm:mr-3 w-[4.75rem] h-[4.75rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[10px] sm:text-xs md:text-sm font-bold text-gold-bright leading-tight">
+          <div class="tech-circle shadow-circleCard self-end sm:mr-3 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
+            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
               Business<br />Analysis
             </span>
           </div>
@@ -352,7 +364,7 @@
         <a
           id="solveTaskButton"
           href="#"
-          class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gold-warm hover:bg-gold-bright active:scale-[0.99] text-forest-deep font-display font-extrabold text-sm sm:text-base tracking-wide shadow-goldGlow transition-all"
+          class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-cream-gold hover:bg-cream-bright active:scale-[0.99] text-forest-deep font-display font-extrabold text-sm sm:text-base tracking-wide shadow-creamGlow transition-all"
         >
           <span>Click to Solve Your Task</span>
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
@@ -366,7 +378,7 @@
 
   <script>
     /**
-     * All 9 Tally Task Form Links mapped cleanly (supports exact sheet names & short slugs)
+     * All 9 Tally Task Form Links mapped cleanly
      */
     const TRACK_LINKS = {
       "frontend": "https://tally.so/r/Z9aA50",
@@ -387,9 +399,6 @@
       "cs": "https://tally.so/r/Kp1AbA"
     };
 
-    /**
-     * Reads ?track= from the URL and sets the button link automatically
-     */
     function applyTrackUrlFromQuery() {
       const btn = document.getElementById("solveTaskButton");
       if (!btn) return;
@@ -405,13 +414,9 @@
         }
       }
 
-      // Fallback if opened directly without ?track= parameter
       btn.href = "https://tally.so/r/Z9aA50";
     }
 
-    /**
-     * Typewriter animation writing along the winding forest trail
-     */
     function startTrailTypewriter() {
       const text =
         "Congratulations on reaching this stage! Team CIS welcomes you, and to continue your journey with us, head down the trail and solve your task.";
@@ -432,9 +437,6 @@
       typeNext();
     }
 
-    /**
-     * Multi-wave celebratory fireworks & golden/emerald spark burst on page load
-     */
     function triggerCelebratoryBurst() {
       const stage = document.getElementById("celebrationStage");
       const canvas = document.getElementById("burstCanvas");
@@ -450,7 +452,7 @@
       resizeCanvas();
       window.addEventListener("resize", resizeCanvas);
 
-      const palette = ["#f7eed5", "#e5cf9d", "#d8be85", "#34d399", "#10b981", "#fef3c7"];
+      const palette = ["#fff1e6", "#fff0a4", "#e5cf9d", "#34d399", "#10b981", "#fef3c7"];
       const particles = [];
 
       function spawnBurst(originX, originY, count) {
