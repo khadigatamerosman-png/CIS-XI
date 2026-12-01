@@ -40,7 +40,7 @@
           },
           boxShadow: {
             creamGlow: '0 0 28px rgba(255, 240, 164, 0.35)',
-            circleCard: '0 10px 24px rgba(1, 20, 19, 0.55)',
+            circleCard: '0 12px 24px rgba(1, 20, 19, 0.65)',
           },
         },
       },
@@ -88,7 +88,6 @@
       50%, 100% { opacity: 0; }
     }
 
-    /* Full-screen celebratory burst overlay on initial page load */
     #celebrationStage {
       position: fixed;
       inset: 0;
@@ -155,18 +154,57 @@
       100% { transform: skewX(-22deg) translateX(240vw); opacity: 0; }
     }
 
-    /* Beige / Cream technical circle styling (no dark brown) */
-    .tech-circle {
-      background: radial-gradient(circle at 30% 25%, #fff7ea 0%, #f3e3c3 68%, #e5cf9d 100%);
-      border: 2.5px solid #fff0a4;
-      color: #022f2d;
+    /* Carved wooden plaque circle styling */
+    .wood-circle {
+      position: relative;
+      background-color: #d7b887;
+      background-image:
+        repeating-linear-gradient(
+          -8deg,
+          rgba(122, 82, 42, 0.16) 0px,
+          rgba(122, 82, 42, 0.16) 2px,
+          transparent 2px,
+          transparent 7px,
+          rgba(255, 244, 222, 0.22) 7px,
+          rgba(255, 244, 222, 0.22) 9px,
+          transparent 9px,
+          transparent 15px
+        ),
+        radial-gradient(circle at 30% 24%, #ecd4ab 0%, #cfa972 62%, #b48950 100%);
+      border: 2.5px solid #8f6332;
+      box-shadow:
+        0 10px 22px rgba(1, 20, 19, 0.62),
+        inset 0 2px 3px rgba(255, 247, 230, 0.65),
+        inset 0 -3px 5px rgba(84, 52, 22, 0.45);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
-    .tech-circle:hover {
+    .wood-circle::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(92, 56, 24, 0.38);
+      pointer-events: none;
+    }
+
+    .wood-circle:hover {
       transform: translateY(-4px) scale(1.04);
-      border-color: #ffffff;
-      box-shadow: 0 14px 28px rgba(1, 20, 19, 0.65), 0 0 22px rgba(255, 240, 164, 0.45);
+      border-color: #fff0a4;
+      box-shadow:
+        0 14px 28px rgba(1, 20, 19, 0.72),
+        0 0 20px rgba(255, 240, 164, 0.42),
+        inset 0 2px 3px rgba(255, 247, 230, 0.75);
+    }
+
+    /* Engraved / carved text look inside wood circle */
+    .carved-label {
+      position: relative;
+      z-index: 1;
+      color: #2f1b0a;
+      text-shadow:
+        0 1px 0 rgba(255, 244, 220, 0.72),
+        0 -0.5px 0 rgba(35, 18, 5, 0.35);
     }
   </style>
 </head>
@@ -223,7 +261,7 @@
         </div>
       </header>
 
-      <!-- MIDDLE: Narrow Winding Forest Trail + Typewriter + 10 Beige Circles -->
+      <!-- MIDDLE: Narrow Winding Forest Trail + Typewriter + 10 Carved Wood Circles -->
       <section aria-label="Winding Forest Trail" class="relative flex-1 flex items-center justify-center my-1">
 
         <!-- Winding Adventurer Trail SVG -->
@@ -242,7 +280,6 @@
             </linearGradient>
           </defs>
 
-          <!-- Soft forest verge -->
           <path
             d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
             stroke="#03211b"
@@ -250,7 +287,6 @@
             stroke-linecap="round"
             opacity="0.72"
           />
-          <!-- Cream/sand adventurer trail -->
           <path
             d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
             stroke="#e5cf9d"
@@ -265,281 +301,5 @@
             stroke-linecap="round"
             opacity="0.18"
           />
-          <!-- Center dashed trail line -->
           <path
-            d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
-            stroke="#fff0a4"
-            stroke-width="2.5"
-            stroke-dasharray="9 9"
-            stroke-linecap="round"
-            opacity="0.9"
-          />
-        </svg>
-
-        <!-- LEFT SIDE: 5 Technical Circles -->
-        <div
-          aria-label="Left Technical Circles"
-          class="relative z-20 w-[5.3rem] sm:w-36 md:w-44 shrink-0 flex flex-col justify-between gap-4 sm:gap-7 py-3"
-        >
-          <div class="tech-circle shadow-circleCard self-start sm:ml-2 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
-              CyberSecurity
-            </span>
-          </div>
-
-          <div class="tech-circle shadow-circleCard self-end sm:mr-1 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
-              Frontend
-            </span>
-          </div>
-
-          <div class="tech-circle shadow-circleCard self-start w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
-              Backend
-            </span>
-          </div>
-
-          <div class="tech-circle shadow-circleCard self-end sm:mr-2 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
-              UI-UX
-            </span>
-          </div>
-
-          <div class="tech-circle shadow-circleCard self-start sm:ml-3 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
-              AI &amp; Data<br />Science
-            </span>
-          </div>
-        </div>
-
-        <!-- CENTER NARROW WINDING TRAIL: Typewriter Writing Along the Trail -->
-        <div class="relative z-30 flex-1 min-w-[9.2rem] max-w-[13rem] sm:max-w-xs md:max-w-sm mx-1 sm:mx-4 py-8 sm:py-14 flex items-center justify-center">
-          <div class="w-full px-3 sm:px-5 py-4 sm:py-6 rounded-3xl bg-[#042422]/90 border border-cream-gold/55 shadow-[0_10px_30px_rgba(0,0,0,0.65)] text-center">
-            <p class="text-[12.5px] sm:text-base md:text-lg font-bold text-cream-bright leading-relaxed tracking-wide">
-              <span id="trailTypewriter">Congratulations on reaching this stage! Team CIS welcomes you, and to continue your journey with us, head down the trail and solve your task.</span><span class="type-caret" aria-hidden="true"></span>
-            </p>
-          </div>
-        </div>
-
-        <!-- RIGHT SIDE: 5 Technical Circles -->
-        <div
-          aria-label="Right Technical Circles"
-          class="relative z-20 w-[5.3rem] sm:w-36 md:w-44 shrink-0 flex flex-col justify-between gap-4 sm:gap-7 py-3"
-        >
-          <div class="tech-circle shadow-circleCard self-end sm:mr-2 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
-              Game<br />Development
-            </span>
-          </div>
-
-          <div class="tech-circle shadow-circleCard self-start sm:ml-1 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
-              Cloud<br />Computing
-            </span>
-          </div>
-
-          <div class="tech-circle shadow-circleCard self-end w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
-              Flutter
-            </span>
-          </div>
-
-          <div class="tech-circle shadow-circleCard self-start sm:ml-2 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
-              Computer<br />Science
-            </span>
-          </div>
-
-          <div class="tech-circle shadow-circleCard self-end sm:mr-3 w-[4.85rem] h-[4.85rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-tight">
-              Business<br />Analysis
-            </span>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- BOTTOM: Dynamic Task Button -->
-      <footer class="relative z-20 w-full flex flex-col items-center text-center pt-2 pb-6 px-3">
-        <a
-          id="solveTaskButton"
-          href="#"
-          class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-cream-gold hover:bg-cream-bright active:scale-[0.99] text-forest-deep font-display font-extrabold text-sm sm:text-base tracking-wide shadow-creamGlow transition-all"
-        >
-          <span>Click to Solve Your Task</span>
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </a>
-      </footer>
-
-    </main>
-  </div>
-
-  <script>
-    /**
-     * All 9 Tally Task Form Links mapped cleanly
-     */
-    const TRACK_LINKS = {
-      "frontend": "https://tally.so/r/Z9aA50",
-      "ui-ux": "https://tally.so/r/4arYXb",
-      "uiux": "https://tally.so/r/4arYXb",
-      "backend": "https://tally.so/r/jePrDR",
-      "ai & data science": "https://tally.so/r/rDPQyM",
-      "ai and data science": "https://tally.so/r/rDPQyM",
-      "ai": "https://tally.so/r/rDPQyM",
-      "game development": "https://tally.so/r/PRONjQ",
-      "game": "https://tally.so/r/PRONjQ",
-      "cybersecurity": "https://tally.so/r/Nqox5G",
-      "cyber": "https://tally.so/r/Nqox5G",
-      "flutter": "https://tally.so/r/OQGZ1K",
-      "cloud computing": "https://tally.so/r/VpJaEa",
-      "cloud": "https://tally.so/r/VpJaEa",
-      "computer science": "https://tally.so/r/Kp1AbA",
-      "cs": "https://tally.so/r/Kp1AbA"
-    };
-
-    function applyTrackUrlFromQuery() {
-      const btn = document.getElementById("solveTaskButton");
-      if (!btn) return;
-
-      const params = new URLSearchParams(window.location.search);
-      const rawTrack = params.get("track");
-
-      if (rawTrack) {
-        const normalizedTrack = rawTrack.trim().toLowerCase();
-        if (TRACK_LINKS[normalizedTrack]) {
-          btn.href = TRACK_LINKS[normalizedTrack];
-          return;
-        }
-      }
-
-      btn.href = "https://tally.so/r/Z9aA50";
-    }
-
-    function startTrailTypewriter() {
-      const text =
-        "Congratulations on reaching this stage! Team CIS welcomes you, and to continue your journey with us, head down the trail and solve your task.";
-      const target = document.getElementById("trailTypewriter");
-      if (!target) return;
-
-      target.textContent = "";
-      let index = 0;
-
-      function typeNext() {
-        if (index <= text.length) {
-          target.textContent = text.slice(0, index);
-          index++;
-          setTimeout(typeNext, 26);
-        }
-      }
-
-      typeNext();
-    }
-
-    function triggerCelebratoryBurst() {
-      const stage = document.getElementById("celebrationStage");
-      const canvas = document.getElementById("burstCanvas");
-      if (!stage || !canvas) return;
-
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      resizeCanvas();
-      window.addEventListener("resize", resizeCanvas);
-
-      const palette = ["#fff1e6", "#fff0a4", "#e5cf9d", "#34d399", "#10b981", "#fef3c7"];
-      const particles = [];
-
-      function spawnBurst(originX, originY, count) {
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-          const speed = 2.4 + Math.random() * 6.8;
-          particles.push({
-            x: originX,
-            y: originY,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 1.2,
-            size: 2 + Math.random() * 3.5,
-            color: palette[Math.floor(Math.random() * palette.length)],
-            alpha: 1,
-            decay: 0.012 + Math.random() * 0.01,
-            gravity: 0.08,
-            isRibbon: Math.random() > 0.55,
-            rotation: Math.random() * Math.PI * 2,
-            spin: (Math.random() - 0.5) * 0.2,
-          });
-        }
-      }
-
-      const w = canvas.width;
-      const h = canvas.height;
-      spawnBurst(w * 0.5, h * 0.38, 85);
-      setTimeout(() => spawnBurst(w * 0.28, h * 0.28, 55), 240);
-      setTimeout(() => spawnBurst(w * 0.72, h * 0.3, 55), 420);
-
-      let frameId;
-      const startTime = performance.now();
-
-      function animate(now) {
-        const elapsed = now - startTime;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.vx *= 0.985;
-          p.vy = p.vy * 0.985 + p.gravity;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.alpha -= p.decay;
-          p.rotation += p.spin;
-
-          if (p.alpha <= 0) {
-            particles.splice(i, 1);
-            continue;
-          }
-
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rotation);
-          ctx.fillStyle = p.color;
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = 8;
-
-          if (p.isRibbon) {
-            ctx.fillRect(-p.size * 1.4, -p.size * 0.45, p.size * 2.8, p.size * 0.9);
-          } else {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-
-        if (elapsed < 3400 && particles.length > 0) {
-          frameId = requestAnimationFrame(animate);
-        } else {
-          cancelAnimationFrame(frameId);
-          stage.classList.add("is-fading");
-          setTimeout(() => {
-            stage.style.display = "none";
-          }, 700);
-        }
-      }
-
-      frameId = requestAnimationFrame(animate);
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      applyTrackUrlFromQuery();
-      triggerCelebratoryBurst();
-      startTrailTypewriter();
-    });
-  </script>
-</body>
-</html>
+            d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850
