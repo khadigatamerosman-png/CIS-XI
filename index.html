@@ -6,14 +6,14 @@
   <title>CIS XI — Forest Journey</title>
   <style>
     :root {
-      --forest-dark: #091c14;
-      --forest-mid: #123224;
-      --wood-light: #dfb278;
-      --wood-mid: #b67d43;
-      --wood-dark: #7d4e21;
-      --gold: #ffd166;
-      --text-main: #f4fbf7;
-      --card-glass: rgba(8, 24, 17, 0.86);
+      --forest-bg: #0c3b28;
+      --forest-deep: #072418;
+      --circle-dark: #18221d;
+      --gold-border: #b89456;
+      --gold-bright: #ffd166;
+      --card-bg: rgba(12, 32, 23, 0.92);
+      --text-light: #f4f9f6;
+      --text-muted: #cbe0d5;
     }
 
     * {
@@ -28,201 +28,394 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--text-main);
-      background-color: var(--forest-dark);
-      background-image:
-        linear-gradient(180deg, rgba(6, 20, 14, 0.72) 0%, rgba(8, 25, 18, 0.88) 100%),
-        url("new-theam.png");
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
+      background: radial-gradient(circle at top, #124c34 0%, var(--forest-bg) 55%, var(--forest-deep) 100%);
+      color: var(--text-light);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    .top-header {
+    .page-wrapper {
       position: relative;
-      z-index: 3;
-      max-width: 960px;
-      margin: 22px auto 12px;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: var(--card-glass);
-      border: 1px solid rgba(255, 224, 150, 0.35);
-      border-radius: 999px;
-      width: fit-content;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px 100px;
     }
 
-    .top-header img {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid var(--gold);
+    /* خط الطريق المتقطع في المنتصف */
+    .trail-svg {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
     }
 
-    .top-header span {
-      font-weight: 800;
-      color: var(--gold);
-      font-size: 0.95rem;
-      letter-spacing: 0.4px;
-    }
-
-    .welcome-section {
+    /* صورة الغابة والروبوت الكبيرة فوق */
+    .hero-banner {
       position: relative;
       z-index: 2;
-      max-width: 620px;
-      margin: 18px auto 28px;
-      padding: 0 16px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(184, 148, 86, 0.7);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+      margin-bottom: 26px;
+    }
+
+    .hero-banner img {
+      display: block;
+      width: 100%;
+      max-height: 370px;
+      object-fit: cover;
+    }
+
+    /* منطقة التراكات وكارت الترحيب */
+    .journey-stage {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
     }
 
     .welcome-card {
-      background: var(--card-glass);
-      border: 1px solid rgba(255, 224, 150, 0.32);
-      border-radius: 22px;
-      padding: 24px 20px;
+      grid-column: 1 / -1;
+      max-width: 460px;
+      width: 100%;
+      margin: 10px auto;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(184, 148, 86, 0.6);
+      border-radius: 20px;
+      padding: 22px 20px;
       text-align: center;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      position: relative;
+      z-index: 3;
+    }
+
+    .welcome-card h1 {
+      font-size: 1.15rem;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
     }
 
     .welcome-card p {
-      font-size: 1rem;
+      font-size: 0.96rem;
       line-height: 1.65;
-      color: #eef8f2;
-    }
-
-    .tracks-section {
-      position: relative;
-      z-index: 2;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 16px 16px 70px;
-    }
-
-    .tracks-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(135px, 1fr));
-      gap: 16px;
+      color: #eef7f1;
     }
 
     @media (min-width: 768px) {
-      .tracks-grid {
-        grid-template-columns: repeat(3, 1fr);
+      .journey-stage {
+        grid-template-columns: 150px 1fr 150px;
         gap: 20px;
+      }
+
+      .side-left {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .welcome-card {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0 auto;
+      }
+
+      .side-right {
+        grid-column: 3;
+        grid-row: 1;
       }
     }
 
-    .wood-btn {
+    /* الدواير الخشبية للتراكات */
+    .track-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(223, 178, 120, 0.24), transparent 60%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(184, 148, 86, 0.09) 0px,
+          rgba(184, 148, 86, 0.09) 4px,
+          transparent 4px,
+          transparent 9px
+        ),
+        var(--circle-dark);
+      border: 3px solid var(--gold-border);
+      color: #f6efe2;
+      text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      text-decoration: none;
-      min-height: 58px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: linear-gradient(155deg, var(--wood-light), var(--wood-mid) 55%, var(--wood-dark));
-      color: #211205;
+      padding: 10px;
+      font-size: 0.72rem;
       font-weight: 800;
-      font-size: 0.86rem;
-      letter-spacing: 0.3px;
-      border: 2px solid rgba(255, 238, 194, 0.72);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-      transition: transform 0.2s ease, filter 0.2s ease;
+      letter-spacing: 0.4px;
+      line-height: 1.25;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      z-index: 2;
     }
 
-    .wood-btn:hover {
-      filter: brightness(1.07);
-      transform: translateY(-2px);
+    .track-circle:hover {
+      transform: scale(1.06);
+      border-color: var(--gold-bright);
     }
 
-    @keyframes giftDance {
+    /* قسم الـ 9 روابط جنب اسم كل تراك (زي الإيميل) */
+    .links-directory {
+      position: relative;
+      z-index: 3;
+      max-width: 720px;
+      margin: 44px auto 0;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(184, 148, 86, 0.55);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .links-directory h2 {
+      font-size: 1.1rem;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .track-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .track-link-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(184, 148, 86, 0.28);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    .track-name-label {
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .track-url-link {
+      color: #aee8ff;
+      text-decoration: none;
+      word-break: break-all;
+      font-weight: 600;
+    }
+
+    .track-url-link:hover {
+      text-decoration: underline;
+    }
+
+    /* قسم الزرار الراقص بالأسفل */
+    .bottom-cta-area {
+      position: relative;
+      z-index: 3;
+      margin-top: 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .cta-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    @keyframes taskDance {
       0%, 100% {
         transform: translateY(0) scale(1);
-        box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.72), 0 10px 24px rgba(0, 0, 0, 0.48);
+        box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.78), 0 12px 26px rgba(0, 0, 0, 0.5);
       }
       15% {
-        transform: translateY(-7px) rotate(-2.5deg) scale(1.04);
+        transform: translateY(-8px) rotate(-3deg) scale(1.05);
       }
       30% {
-        transform: translateY(-3px) rotate(2.5deg) scale(1.05);
+        transform: translateY(-4px) rotate(3deg) scale(1.06);
       }
       45% {
-        transform: translateY(-8px) rotate(-2deg) scale(1.04);
+        transform: translateY(-9px) rotate(-2deg) scale(1.05);
       }
       60% {
         transform: translateY(0) rotate(0deg) scale(1);
-        box-shadow: 0 0 0 15px rgba(255, 209, 102, 0), 0 10px 24px rgba(0, 0, 0, 0.48);
+        box-shadow: 0 0 0 17px rgba(255, 209, 102, 0), 0 12px 26px rgba(0, 0, 0, 0.5);
       }
     }
 
-    .dancing-cta {
-      animation: giftDance 2.5s ease-in-out infinite;
+    .dancing-task-btn {
+      background: linear-gradient(145deg, #ffd166, #d99b38);
+      color: #1c1205;
+      border: 2.5px solid #fff3c4;
+      border-radius: 999px;
+      padding: 15px 36px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      animation: taskDance 2.4s ease-in-out infinite;
+      cursor: pointer;
     }
 
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
       }
-      .dancing-cta {
+      .dancing-task-btn {
         animation: none;
       }
     }
   </style>
 </head>
 <body>
-  <header class="top-header">
-    <img src="logo.png" alt="CIS Logo" />
-    <span>CIS XI — FOREST JOURNEY</span>
-  </header>
+  <div class="page-wrapper">
+    <svg class="trail-svg" viewBox="0 0 240 1300" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        d="M 120 0 C 75 210, 165 420, 120 650 C 75 880, 165 1090, 120 1300"
+        fill="none"
+        stroke="#8d7348"
+        stroke-width="18"
+      />
+      <path
+        d="M 120 0 C 75 210, 165 420, 120 650 C 75 880, 165 1090, 120 1300"
+        fill="none"
+        stroke="#f3e5c2"
+        stroke-width="3"
+        stroke-dasharray="14 12"
+      />
+    </svg>
 
-  <section class="welcome-section">
-    <div class="welcome-card">
-      <p>
-        Congratulations on reaching this stage! Team CIS welcomes you, and to
-        continue your journey with us, head down the trail and solve your task.
-      </p>
+    <div class="hero-banner">
+      <img src="new-theam.png" alt="CIS XI Forest Journey" />
     </div>
-  </section>
 
-  <main class="tracks-section" id="tracksSection">
-    <div class="tracks-grid">
-      <a href="https://tally.so/r/Z9aA50" target="_blank" rel="noopener noreferrer" class="wood-btn">FRONTEND</a>
-      <a href="https://tally.so/r/4arYXb" target="_blank" rel="noopener noreferrer" class="wood-btn">UI-UX</a>
-      <a href="https://tally.so/r/jePrDR" target="_blank" rel="noopener noreferrer" class="wood-btn">BACKEND</a>
-      <a href="https://tally.so/r/rDPQyM" target="_blank" rel="noopener noreferrer" class="wood-btn">AI &amp; DATA SCIENCE</a>
-      <a href="https://tally.so/r/PRONjQ" target="_blank" rel="noopener noreferrer" class="wood-btn">GAME</a>
-      <a href="https://tally.so/r/Nqox5G" target="_blank" rel="noopener noreferrer" class="wood-btn">CYBER</a>
-      <a href="https://tally.so/r/OQGZ1K" target="_blank" rel="noopener noreferrer" class="wood-btn">FLUTTER</a>
-      <a href="https://tally.so/r/VpJaEa" target="_blank" rel="noopener noreferrer" class="wood-btn">CLOUD</a>
-      <a href="https://tally.so/r/Kp1AbA" target="_blank" rel="noopener noreferrer" class="wood-btn dancing-cta" id="mainTaskBtn">CS</a>
+    <div class="journey-stage">
+      <div class="side-column side-left">
+        <a href="https://tally.so/r/Nqox5G" target="_blank" rel="noopener noreferrer" class="track-circle">CYBER SECURITY</a>
+        <a href="https://tally.so/r/Z9aA50" target="_blank" rel="noopener noreferrer" class="track-circle">FRONTEND</a>
+        <a href="https://tally.so/r/jePrDR" target="_blank" rel="noopener noreferrer" class="track-circle">BACKEND</a>
+        <a href="https://tally.so/r/4arYXb" target="_blank" rel="noopener noreferrer" class="track-circle">UI-UX</a>
+        <a href="https://tally.so/r/rDPQyM" target="_blank" rel="noopener noreferrer" class="track-circle">AI &amp; DATA SCIENCE</a>
+      </div>
+
+      <div class="welcome-card">
+        <h1>CIS XI — FOREST JOURNEY</h1>
+        <p>
+          Congratulations on reaching this stage! Team CIS welcomes you, and to
+          continue your journey with us, head down the trail and solve your task.
+        </p>
+      </div>
+
+      <div class="side-column side-right">
+        <a href="https://tally.so/r/PRONjQ" target="_blank" rel="noopener noreferrer" class="track-circle">GAME DEVELOPMENT</a>
+        <a href="https://tally.so/r/VpJaEa" target="_blank" rel="noopener noreferrer" class="track-circle">CLOUD COMPUTING</a>
+        <a href="https://tally.so/r/OQGZ1K" target="_blank" rel="noopener noreferrer" class="track-circle">FLUTTER</a>
+        <a href="https://tally.so/r/Kp1AbA" target="_blank" rel="noopener noreferrer" class="track-circle">COMPUTER SCIENCE</a>
+      </div>
     </div>
-  </main>
+
+    <section class="links-directory" aria-label="Track Task Forms">
+      <h2>All 9 Track Forms</h2>
+      <ul class="track-links-list">
+        <li class="track-link-item">
+          <span class="track-name-label">frontend</span>
+          <a href="https://tally.so/r/Z9aA50" target="_blank" rel="noopener noreferrer" class="track-url-link">https://tally.so/r/Z9aA50</a>
+        </li>
+        <li class="track-link-item">
+          <span class="track-name-label">UI-UX</span>
+          <a href="https://tally.so/r/4arYXb" target="_blank" rel="noopener noreferrer" class="track-url-link">https://tally.so/r/4arYXb</a>
+        </li>
+        <li class="track-link-item">
+          <span class="track-name-label">backend</span>
+          <a href="https://tally.so/r/jePrDR" target="_blank" rel="noopener noreferrer" class="track-url-link">https://tally.so/r/jePrDR</a>
+        </li>
+        <li class="track-link-item">
+          <span class="track-name-label">AI &amp; Data science</span>
+          <a href="https://tally.so/r/rDPQyM" target="_blank" rel="noopener noreferrer" class="track-url-link">https://tally.so/r/rDPQyM</a>
+        </li>
+        <li class="track-link-item">
+          <span class="track-name-label">Game</span>
+          <a href="https://tally.so/r/PRONjQ" target="_blank" rel="noopener noreferrer" class="track-url-link">https://tally.so/r/PRONjQ</a>
+        </li>
+        <li class="track-link-item">
+          <span class="track-name-label">cyber</span>
+          <a href="https://tally.so/r/Nqox5G" target="_blank" rel="noopener noreferrer" class="track-url-link">https://tally.so/r/Nqox5G</a>
+        </li>
+        <li class="track-link-item">
+          <span class="track-name-label">flutter</span>
+          <a href="https://tally.so/r/OQGZ1K" target="_blank" rel="noopener noreferrer" class="track-url-link">https://tally.so/r/OQGZ1K</a>
+        </li>
+        <li class="track-link-item">
+          <span class="track-name-label">cloud</span>
+          <a href="https://tally.so/r/VpJaEa" target="_blank" rel="noopener noreferrer" class="track-url-link">https://tally.so/r/VpJaEa</a>
+        </li>
+        <li class="track-link-item">
+          <span class="track-name-label">CS</span>
+          <a href="https://tally.so/r/Kp1AbA" target="_blank" rel="noopener noreferrer" class="track-url-link">https://tally.so/r/Kp1AbA</a>
+        </li>
+      </ul>
+    </section>
+
+    <div class="bottom-cta-area" id="bottomTaskArea">
+      <p class="cta-hint">Ready to jump straight to your task?</p>
+      <a
+        href="https://tally.so/r/Z9aA50"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="dancing-task-btn"
+        id="dancingTaskBtn"
+      >
+        START YOUR TASK
+      </a>
+    </div>
+  </div>
 
   <script>
     (function () {
-      const target = document.getElementById("tracksSection");
-      const danceBtn = document.getElementById("mainTaskBtn");
+      const targetBtn = document.getElementById("dancingTaskBtn");
 
-      if (danceBtn) {
-        danceBtn.addEventListener("click", function () {
-          danceBtn.style.animation = "none";
+      if (targetBtn) {
+        targetBtn.addEventListener("click", function () {
+          targetBtn.style.animation = "none";
         });
       }
 
       setTimeout(function () {
-        if (!target) return;
+        if (!targetBtn) return;
         const startY = window.scrollY;
-        const targetY = target.getBoundingClientRect().top + window.scrollY - 20;
+        const targetY = targetBtn.getBoundingClientRect().top + window.scrollY - (window.innerHeight * 0.55);
         const distance = targetY - startY;
-        const duration = 1350;
+        const duration = 1400;
         let startTime = null;
 
-        function smoothStep(timestamp) {
+        function smoothScroll(timestamp) {
           if (!startTime) startTime = timestamp;
           const elapsed = timestamp - startTime;
           const progress = Math.min(elapsed / duration, 1);
@@ -233,11 +426,11 @@
 
           window.scrollTo(0, startY + distance * ease);
           if (progress < 1) {
-            requestAnimationFrame(smoothStep);
+            requestAnimationFrame(smoothScroll);
           }
         }
 
-        requestAnimationFrame(smoothStep);
+        requestAnimationFrame(smoothScroll);
       }, 5500);
     })();
   </script>
