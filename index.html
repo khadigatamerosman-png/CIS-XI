@@ -6,11 +6,14 @@
   <title>CIS XI — Forest Journey</title>
   <style>
     :root {
+      --forest-dark: #091c14;
+      --forest-mid: #123224;
       --wood-light: #dfb278;
-      --wood-dark: #8c5a2b;
+      --wood-mid: #b67d43;
+      --wood-dark: #7d4e21;
       --gold: #ffd166;
-      --panel-bg: rgba(10, 26, 20, 0.84);
-      --border-soft: rgba(255, 224, 150, 0.35);
+      --text-main: #f4fbf7;
+      --card-glass: rgba(8, 24, 17, 0.86);
     }
 
     * {
@@ -25,10 +28,10 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: #f5fbf7;
-      background-color: #0b1f17;
+      color: var(--text-main);
+      background-color: var(--forest-dark);
       background-image:
-        linear-gradient(180deg, rgba(7, 22, 16, 0.72) 0%, rgba(9, 26, 19, 0.88) 100%),
+        linear-gradient(180deg, rgba(6, 20, 14, 0.72) 0%, rgba(8, 25, 18, 0.88) 100%),
         url("new-theam.png");
       background-size: cover;
       background-position: center;
@@ -37,248 +40,148 @@
       overflow-x: hidden;
     }
 
-    /* عداد لطيف فوق يوضح النزول التلقائي للتاسك */
-    .auto-scroll-pill {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
-      background: rgba(9, 24, 18, 0.92);
-      border: 1px solid var(--border-soft);
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      color: #e8f5ee;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: opacity 0.35s ease;
-    }
-
-    .auto-scroll-pill strong {
-      color: var(--gold);
-    }
-
-    .journey-hero {
+    .top-header {
       position: relative;
-      min-height: 100vh;
-      padding: 76px 18px 60px;
+      z-index: 3;
+      max-width: 960px;
+      margin: 22px auto 12px;
+      padding: 10px 20px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 24px;
-    }
-
-    /* خط الطريق المتقطع في المنتصف */
-    .trail-line {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.65;
-    }
-
-    .brand-header {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
       gap: 12px;
-      background: var(--panel-bg);
-      border: 1px solid var(--border-soft);
-      padding: 10px 18px;
+      background: var(--card-glass);
+      border: 1px solid rgba(255, 224, 150, 0.35);
       border-radius: 999px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      width: fit-content;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
-    .brand-header img {
-      width: 40px;
-      height: 40px;
+    .top-header img {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid var(--gold);
     }
 
-    .brand-header span {
-      font-weight: 700;
-      letter-spacing: 0.4px;
+    .top-header span {
+      font-weight: 800;
       color: var(--gold);
       font-size: 0.95rem;
+      letter-spacing: 0.4px;
     }
 
-    .tracks-layout {
+    .welcome-section {
       position: relative;
       z-index: 2;
-      width: 100%;
-      max-width: 1040px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(130px, 1fr));
-      gap: 14px;
+      max-width: 620px;
+      margin: 18px auto 28px;
+      padding: 0 16px;
     }
 
-    @media (min-width: 768px) {
-      .tracks-layout {
-        grid-template-columns: repeat(5, 1fr);
-        gap: 16px;
-      }
-    }
-
-    .wood-track {
-      background: linear-gradient(145deg, var(--wood-light), var(--wood-dark));
-      color: #231407;
-      font-weight: 800;
-      font-size: 0.78rem;
-      text-align: center;
-      padding: 14px 10px;
-      border-radius: 16px;
-      border: 2px solid rgba(255, 236, 185, 0.65);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-      user-select: none;
-    }
-
-    .welcome-box {
-      position: relative;
-      z-index: 3;
-      max-width: 560px;
-      width: 100%;
-      background: var(--panel-bg);
-      border: 1px solid var(--border-soft);
+    .welcome-card {
+      background: var(--card-glass);
+      border: 1px solid rgba(255, 224, 150, 0.32);
       border-radius: 22px;
-      padding: 26px 22px;
+      padding: 24px 20px;
       text-align: center;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
     }
 
-    .welcome-box p {
+    .welcome-card p {
       font-size: 1rem;
       line-height: 1.65;
       color: #eef8f2;
     }
 
-    /* قسم التاسك والزر التفاعلي بالأسفل */
-    .task-zone {
+    .tracks-section {
       position: relative;
-      z-index: 3;
-      min-height: 75vh;
-      padding: 60px 18px 90px;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 16px 70px;
+    }
+
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(135px, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .tracks-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .wood-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .task-card {
-      max-width: 520px;
-      width: 100%;
-      background: rgba(11, 29, 22, 0.92);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      border-radius: 24px;
-      padding: 36px 24px;
       text-align: center;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
-    }
-
-    .task-card h2 {
-      color: var(--gold);
-      font-size: 1.35rem;
-      margin-bottom: 10px;
-    }
-
-    .task-card p {
-      color: #d6ebe0;
-      font-size: 0.96rem;
-      margin-bottom: 28px;
-      line-height: 1.6;
-    }
-
-    @keyframes giftBounce {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-        box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.7), 0 12px 26px rgba(0, 0, 0, 0.45);
-      }
-      15% {
-        transform: translateY(-8px) rotate(-2.5deg) scale(1.04);
-      }
-      30% {
-        transform: translateY(-4px) rotate(2.5deg) scale(1.05);
-      }
-      45% {
-        transform: translateY(-9px) rotate(-2deg) scale(1.04);
-      }
-      60% {
-        transform: translateY(0) rotate(0deg) scale(1);
-        box-shadow: 0 0 0 16px rgba(255, 209, 102, 0), 0 12px 26px rgba(0, 0, 0, 0.45);
-      }
-    }
-
-    .gift-cta-btn {
-      display: inline-block;
       text-decoration: none;
-      background: linear-gradient(135deg, #ffd166, #f4a261);
-      color: #1b1306;
-      font-weight: 800;
-      font-size: 1.05rem;
-      padding: 15px 32px;
+      min-height: 58px;
+      padding: 14px 16px;
       border-radius: 16px;
-      border: 2px solid #fff3c4;
-      animation: giftBounce 2.5s ease-in-out infinite;
+      background: linear-gradient(155deg, var(--wood-light), var(--wood-mid) 55%, var(--wood-dark));
+      color: #211205;
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: 0.3px;
+      border: 2px solid rgba(255, 238, 194, 0.72);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
       transition: transform 0.2s ease, filter 0.2s ease;
     }
 
-    .gift-cta-btn:hover {
+    .wood-btn:hover {
       filter: brightness(1.07);
+      transform: translateY(-2px);
     }
 
-    .gift-cta-btn:active {
-      transform: scale(0.97);
+    @keyframes giftDance {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.72), 0 10px 24px rgba(0, 0, 0, 0.48);
+      }
+      15% {
+        transform: translateY(-7px) rotate(-2.5deg) scale(1.04);
+      }
+      30% {
+        transform: translateY(-3px) rotate(2.5deg) scale(1.05);
+      }
+      45% {
+        transform: translateY(-8px) rotate(-2deg) scale(1.04);
+      }
+      60% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        box-shadow: 0 0 0 15px rgba(255, 209, 102, 0), 0 10px 24px rgba(0, 0, 0, 0.48);
+      }
+    }
+
+    .dancing-cta {
+      animation: giftDance 2.5s ease-in-out infinite;
     }
 
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
       }
-      .gift-cta-btn {
+      .dancing-cta {
         animation: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="auto-scroll-pill" id="scrollPill">
-    Taking you to your task in <strong id="secLeft">5s</strong>
-  </div>
+  <header class="top-header">
+    <img src="logo.png" alt="CIS Logo" />
+    <span>CIS XI — FOREST JOURNEY</span>
+  </header>
 
-  <section class="journey-hero">
-    <svg class="trail-line" viewBox="0 0 800 900" preserveAspectRatio="none" aria-hidden="true">
-      <path
-        d="M 400 0 C 310 180, 490 360, 400 540 C 320 700, 460 820, 400 900"
-        fill="none"
-        stroke="#fff3c4"
-        stroke-width="8"
-        stroke-dasharray="16 14"
-      />
-    </svg>
-
-    <div class="brand-header">
-      <img src="logo.png" alt="CIS Logo" />
-      <span>CIS XI — FOREST JOURNEY</span>
-    </div>
-
-    <div class="tracks-layout">
-      <div class="wood-track">CYBER SECURITY</div>
-      <div class="wood-track">FRONTEND</div>
-      <div class="wood-track">BACKEND</div>
-      <div class="wood-track">UI-UX</div>
-      <div class="wood-track">AI &amp; DATA SCIENCE</div>
-      <div class="wood-track">GAME DEVELOPMENT</div>
-      <div class="wood-track">CLOUD COMPUTING</div>
-      <div class="wood-track">FLUTTER</div>
-      <div class="wood-track">COMPUTER SCIENCE</div>
-      <div class="wood-track">BUSINESS ANALYSIS</div>
-    </div>
-
-    <div class="welcome-box">
+  <section class="welcome-section">
+    <div class="welcome-card">
       <p>
         Congratulations on reaching this stage! Team CIS welcomes you, and to
         continue your journey with us, head down the trail and solve your task.
@@ -286,76 +189,56 @@
     </div>
   </section>
 
-  <section class="task-zone" id="taskZone">
-    <div class="task-card">
-      <h2>Your Task Awaits</h2>
-      <p>
-        Click the button below to open your task and complete your submission.
-      </p>
-      <!-- غيّر الرابط في href لرابط التاسك الحقيقي -->
-      <a
-        href="https://example.com/task"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="gift-cta-btn"
-        id="giftBtn"
-      >
-        Open Task
-      </a>
+  <main class="tracks-section" id="tracksSection">
+    <div class="tracks-grid">
+      <a href="https://tally.so/r/Z9aA50" target="_blank" rel="noopener noreferrer" class="wood-btn">FRONTEND</a>
+      <a href="https://tally.so/r/4arYXb" target="_blank" rel="noopener noreferrer" class="wood-btn">UI-UX</a>
+      <a href="https://tally.so/r/jePrDR" target="_blank" rel="noopener noreferrer" class="wood-btn">BACKEND</a>
+      <a href="https://tally.so/r/rDPQyM" target="_blank" rel="noopener noreferrer" class="wood-btn">AI &amp; DATA SCIENCE</a>
+      <a href="https://tally.so/r/PRONjQ" target="_blank" rel="noopener noreferrer" class="wood-btn">GAME</a>
+      <a href="https://tally.so/r/Nqox5G" target="_blank" rel="noopener noreferrer" class="wood-btn">CYBER</a>
+      <a href="https://tally.so/r/OQGZ1K" target="_blank" rel="noopener noreferrer" class="wood-btn">FLUTTER</a>
+      <a href="https://tally.so/r/VpJaEa" target="_blank" rel="noopener noreferrer" class="wood-btn">CLOUD</a>
+      <a href="https://tally.so/r/Kp1AbA" target="_blank" rel="noopener noreferrer" class="wood-btn dancing-cta" id="mainTaskBtn">CS</a>
     </div>
-  </section>
+  </main>
 
   <script>
     (function () {
-      const DELAY_SECONDS = 5;
-      let left = DELAY_SECONDS;
-      const secLeftEl = document.getElementById("secLeft");
-      const pillEl = document.getElementById("scrollPill");
-      const taskZoneEl = document.getElementById("taskZone");
-      const giftBtnEl = document.getElementById("giftBtn");
+      const target = document.getElementById("tracksSection");
+      const danceBtn = document.getElementById("mainTaskBtn");
 
-      if (giftBtnEl) {
-        giftBtnEl.addEventListener("click", function () {
-          giftBtnEl.style.animation = "none";
+      if (danceBtn) {
+        danceBtn.addEventListener("click", function () {
+          danceBtn.style.animation = "none";
         });
       }
 
-      function scrollSmoothlyToTask() {
-        if (!taskZoneEl) return;
+      setTimeout(function () {
+        if (!target) return;
         const startY = window.scrollY;
-        const targetY = taskZoneEl.getBoundingClientRect().top + window.scrollY;
-        const diff = targetY - startY;
+        const targetY = target.getBoundingClientRect().top + window.scrollY - 20;
+        const distance = targetY - startY;
         const duration = 1350;
-        let start = null;
+        let startTime = null;
 
-        function animateScroll(timestamp) {
-          if (!start) start = timestamp;
-          const elapsed = timestamp - start;
-          const t = Math.min(elapsed / duration, 1);
-          const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        function smoothStep(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const ease =
+            progress < 0.5
+              ? 4 * progress * progress * progress
+              : 1 - Math.pow(-2 * progress + 2, 3) / 2;
 
-          window.scrollTo(0, startY + diff * ease);
-          if (t < 1) {
-            requestAnimationFrame(animateScroll);
-          } else if (pillEl) {
-            pillEl.style.opacity = "0";
-            setTimeout(() => pillEl.remove(), 350);
+          window.scrollTo(0, startY + distance * ease);
+          if (progress < 1) {
+            requestAnimationFrame(smoothStep);
           }
         }
 
-        requestAnimationFrame(animateScroll);
-      }
-
-      const interval = setInterval(() => {
-        left -= 1;
-        if (secLeftEl) {
-          secLeftEl.textContent = Math.max(left, 0) + "s";
-        }
-        if (left <= 0) {
-          clearInterval(interval);
-          scrollSmoothlyToTask();
-        }
-      }, 1000);
+        requestAnimationFrame(smoothStep);
+      }, 5500);
     })();
   </script>
 </body>
